@@ -1,0 +1,18 @@
+{
+  "name": "turning-tide",
+  "version": "1.0.0",
+  "description": "The Turning Tide: a harbour duel of two-ended cards",
+  "scripts": {
+    "check": "node tools/botcheck.mjs",
+    "shoot": "node tools/shoot.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  },
+  "private": true,
+  "homepage": "https://make.fun/competitions/best-card-game-20261218-0000"
+}

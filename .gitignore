@@ -1,0 +1,6 @@
+node_modules/
+out/
+tools/_*.png
+tools/sheet-*.png
+best-card-game-20261218-0000-kit/
+kit.tar.gz
