@@ -26,10 +26,10 @@ function coverScore(state) {
   const it = intentOf(state);
   const myLanes = state.lanes.filter((lane) => lane.you.length > 0).length;
   const herLanes = state.lanes.filter((lane) => lane.her.length > 0).length;
-  score += myLanes * 6 + herLanes * 3;
+  score += myLanes * 14 + herLanes * 5;
   const cards = state.lanes.reduce((total, lane) => total + lane.you.length + lane.her.length, 0);
   score += Math.min(cards, 7) * 1.5;
-  if (state.you.chain.len > 1) score += 9;
+  if (state.you.chain.len > 1) score += 12;
   if (state.her.chain.len > 1) score += 4;
   if (it) score += it.damage * 1.6 + (it.willBait ? 4 : 0);
   score += Math.min(state.you.hand.length, 6) * 1.4;
@@ -105,8 +105,8 @@ export function stageShot(name, { ui, setState }) {
     ui.hoverCard = card ? card.uid : null;
     ui.dragCard = card ? card.uid : null;
     const lane = RECTS.lanes[laneIdx];
-    ui.dragPos = { x: lane.x + lane.w * 0.7, y: lane.y + 112 };
-    ui.hoverPos = { x: lane.x + lane.w * 0.7, y: lane.y + 112 };
+    ui.dragPos = { x: lane.x + lane.w * 0.3, y: lane.y + 118 };
+    ui.hoverPos = { x: lane.x + lane.w * 0.3, y: lane.y + 118 };
     ui.hoverLane = laneIdx;
     if (card) {
       const ev = evalLane(state, laneIdx, 'you', card);
