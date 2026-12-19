@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,"><title>The Turning Tide — a harbour duel of two-ended cards</title>
+<link rel="icon" href="data:,">
+<title>The Velvet Freight — a midnight baggage heist</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2420; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
-  /* Read aloud, never shown: the status line screen readers announce. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #100d18; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { width: min(100vw, 160vh); height: min(100vh, 62.5vw); display: block; touch-action: none; cursor: default; }
   #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="The Turning Tide: a card game of two-ended cards played on three harbour lanes"></canvas>
+<canvas id="game" width="1024" height="640" aria-label="The Velvet Freight: a top-down train stealth game. Steal three pieces of luggage loot, bank or carry them, and reach the exit unseen."></canvas>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="module" src="./src/main.js"></script>
 </body>

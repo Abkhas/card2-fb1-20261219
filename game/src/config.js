@@ -1,99 +1,145 @@
-// Every tuning number, rectangle and colour in one place. The table is a fixed 1024x640 logical
-// area; the renderer scales it to the window, so no rule depends on the screen size.
+// Shared numbers, prices, timings and palette for The Velvet Freight.
+// Every module reads its tuning from here so the cover arithmetic, bot and rules agree.
 
-export const W = 1024;
-export const H = 640;
+export const GAME_TITLE = 'THE VELVET FREIGHT';
+export const GAME_SUBTITLE = 'A MIDNIGHT BAGGAGE HEIST';
+export const GAME_TAGLINE = 'BANK $336 SAFE OR CARRY $420 — CAUGHT LOSES IT ALL';
 
-/** Life, tide and card economy. */
-export const LIFE = 34;
-export const LIFE_START_BONUS = 0;
-export const TIDE_START = 2;
-export const TIDE_MAX = 8;
-export const TIDE_PER_TURN = 2;
-export const HAND_SIZE = 6;
-export const HAND_MAX = 8;
+export const VIEW_W = 1024;
+export const VIEW_H = 640;
 
-/** One lane breaks when its total reaches the breaker; damage is the overshoot, capped. */
-export const DAMAGE_CAP = 6;
+export const TILE = 20;
+export const GRID_W = 44;
+export const GRID_H = 22;
+export const BOARD_W = GRID_W * TILE;
+export const BOARD_H = GRID_H * TILE;
 
-/** Chain: +3 for each link past the first, capped at +9. */
-export const CHAIN_STEP = 3;
-export const CHAIN_CAP = 9;
-
-/** Modifier values, all printed on the table as icons or numbers. */
-export const BEACON_BONUS = 2;
-export const COUNTER_BONUS = 2;
-export const KELP_BONUS = 1;
-export const DRIFT_BONUS = 1;
-export const UNDERCUT = 2;
-
-/** Rounds between lighthouse beacon turns. */
-export const BEACON_EVERY = 2;
-
-/** Where everything sits on the 1024x640 table. */
-export const RECTS = {
-  topbar: { x: 0, y: 0, w: W, h: 42 },
-  rivalPortrait: { x: 14, y: 44, w: 130, h: 130 },
-  rivalNext: { x: 154, y: 54, w: 88, h: 118 },
-  rivalThen: { x: 252, y: 54, w: 88, h: 118 },
-  rivalIntent: { x: 350, y: 44, w: 298, h: 64 },
-  captains: { x: 350, y: 112, w: 298, h: 62 },
-  rivalLife: { x: 660, y: 44, w: 132, h: 130 },
-  incoming: { x: 800, y: 44, w: 204, h: 130 },
-  lanes: [
-    { x: 20, y: 176, w: 264, h: 222 },
-    { x: 296, y: 176, w: 264, h: 222 },
-    { x: 572, y: 176, w: 264, h: 222 },
-  ],
-  beacon: { x: 852, y: 182, w: 152, h: 206 },
-  chain: { x: 20, y: 402, w: 840, h: 32 },
-  orders: [
-    { x: 20, y: 438, w: 264, h: 54 },
-    { x: 296, y: 438, w: 264, h: 54 },
-    { x: 572, y: 438, w: 264, h: 54 },
-  ],
-  hand: { x: 126, y: 496, w: 640, h: 144 },
-  youLife: { x: 12, y: 490, w: 106, h: 70 },
-  youTide: { x: 12, y: 562, w: 106, h: 58 },
-  relics: { x: 350, y: 112, w: 298, h: 62 },
-  flipButton: { x: 824, y: 496, w: 188, h: 50 },
-  endTurn: { x: 824, y: 554, w: 188, h: 60 },
+export const LAYOUT = {
+  header: { x: 0, y: 0, w: 1024, h: 34 },
+  board: { x: 8, y: 38, w: 876, h: 438 },
+  rail: { x: 892, y: 38, w: 132, h: 558 },
+  nextMove: { x: 8, y: 480, w: 876, h: 116 },
+  footer: { x: 0, y: 600, w: 1024, h: 40 },
 };
+
+export const PLAYER = {
+  radius: 8,
+  speedWalk: 118,
+  speedSneak: 62,
+  speedRush: 184,
+  stepInterval: { sneak: 0.56, walk: 0.38, rush: 0.24 },
+  noiseRadius: { sneak: 24, walk: 54, rush: 98 },
+  lootNoise: 12,
+  lootSlow: 0.045,
+  sneakVisionFactor: 0.82,
+  sneakGainFactor: 0.64,
+  rushGainFactor: 1.24,
+  bankRange: 50,
+};
+
+export const WARDEN_RADIUS = 10;
+export const SUSPICIOUS_AT = 20;
+export const ALERT_AT = 70;
+export const HUNT_AT = 100;
+export const CATCH_DISTANCE = 24;
+export const CATCH_HOLD = 1.15;
+
+export const BANK = {
+  fee: 0.2,
+  safeShare: 0.8,
+  holdTime: 2.0,
+  ringRadius: 100,
+  recoverCost: 120,
+};
+
+export const TOOLS = {
+  lure: { key: 'Q', name: 'LURE', price: 60, charges: 3, flight: 0.36, life: 3.6, hearRadius: 250, range: 260 },
+  smoke: { key: 'E', name: 'SMOKE', price: 90, charges: 2, flight: 0.3, life: 3.6, radius: 62, range: 230 },
+};
+
+export const ALARM = {
+  maxLevel: 3,
+  speedPerLevel: 0.15,
+  sealAtLevel: 2,
+  sealTime: 4.0,
+  decayDelay: 9.0,
+  lockdownAtLevel: 3,
+  lockdownTime: 6.0,
+};
+
+export const SUSPICION = {
+  coolDelay: 0.35,
+  nearMissMinPeak: 45,
+  nearMissWindow: 2.8,
+  noiseSuspicion: 9,
+  noiseSuspicionMax: 22,
+};
+
+export const MEDAL_ORDER = ['gold', 'silver', 'bronze'];
 
 export const PALETTE = {
-  dawnSky: '#f6c9a0',
-  haze: '#e9d3bb',
-  stone: '#c9b7a3',
-  stoneDark: '#9d8b78',
-  slate: '#4a5a68',
-  ink: '#1d2733',
-  inkSoft: '#3b4b5c',
-  paper: '#fbf3e4',
-  paperEdge: '#e6d7c0',
-  gold: '#e8a53a',
-  goldDeep: '#b9761b',
-  sea: '#2f6f8f',
-  damage: '#c8382f',
-  good: '#2f8f5b',
-  glass: 'rgba(255,252,244,0.86)',
-  glassEdge: 'rgba(255,255,255,0.55)',
-  shadow: 'rgba(30,24,18,0.28)',
+  ink: '#171126',
+  ink2: '#211833',
+  panel: '#241a38',
+  panel2: '#30234a',
+  gold: '#f2bf5e',
+  goldBright: '#ffd77a',
+  cream: '#fff3d6',
+  white: '#ffffff',
+  muted: '#b8a9cc',
+  amber: '#ffb020',
+  amberHot: '#ff8a1f',
+  red: '#ff3b30',
+  redDeep: '#c81e2e',
+  green: '#38e08b',
+  greenDeep: '#117a52',
+  teal: '#2bd9d0',
+  blue: '#4f8cff',
+  violet: '#9b6bff',
+  pink: '#ff5fa2',
+  shadow: 'rgba(12, 8, 22, 0.55)',
 };
 
-export const FONT = '"Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif';
-export const FONT_UI = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
-
-/** Card sizes, in table units. */
-export const CARD = {
-  lane: { w: 92, h: 128 },
-  hand: { w: 120, h: 168 },
-  hover: { w: 152, h: 212 },
-  rival: { w: 96, h: 136 },
-  draft: { w: 128, h: 179 },
+export const FONT = {
+  ui: "'Trebuchet MS', 'Segoe UI', Arial, sans-serif",
+  display: "Georgia, 'Times New Roman', serif",
+  mono: "Consolas, 'Courier New', monospace",
 };
 
-/** Text must never go under this, at 1024 wide, to survive the 384 shrink. */
-export const MIN_TEXT = 15;
+export const SCREEN = {
+  TITLE: 'title',
+  PLAY: 'play',
+  CAUGHT: 'caught',
+  WON: 'won',
+  CAMPAIGN: 'campaign',
+};
 
-export const GAME_TITLE = 'THE TURNING TIDE';
-export const GAME_SUBTITLE = 'A HARBOUR DUEL OF TWO-ENDED CARDS';
+export const DIRECTIONS = [
+  { name: 'E', dx: 1, dy: 0 },
+  { name: 'SE', dx: 0.707, dy: 0.707 },
+  { name: 'S', dx: 0, dy: 1 },
+  { name: 'SW', dx: -0.707, dy: 0.707 },
+  { name: 'W', dx: -1, dy: 0 },
+  { name: 'NW', dx: -0.707, dy: -0.707 },
+  { name: 'N', dx: 0, dy: -1 },
+  { name: 'NE', dx: 0.707, dy: -0.707 },
+];
+
+export function directionName(angle) {
+  const twoPi = Math.PI * 2;
+  let a = ((angle % twoPi) + twoPi) % twoPi;
+  const index = Math.round(a / (Math.PI / 4)) % 8;
+  return DIRECTIONS[index].name;
+}
+
+export function clamp(value, lo, hi) {
+  return value < lo ? lo : value > hi ? hi : value;
+}
+
+export function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+export function roundTo(value, step = 1) {
+  return Math.round(value / step) * step;
+}

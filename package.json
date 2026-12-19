@@ -1,18 +1,25 @@
 {
-  "name": "turning-tide",
+  "name": "the-velvet-freight",
   "version": "1.0.0",
-  "description": "The Turning Tide: a harbour duel of two-ended cards",
+  "description": "The Velvet Freight: a midnight baggage heist stealth game",
   "scripts": {
     "check": "node tools/botcheck.mjs",
-    "shoot": "node tools/shoot.mjs"
+    "shoot": "node tools/shoot.mjs",
+    "eyechk": "node tools/eyechk.mjs",
+    "playtest": "node tools/playtest.mjs",
+    "audit": "node tools/audit.mjs"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "stealth",
+    "game",
+    "canvas"
+  ],
+  "author": "Abkhas",
   "license": "MIT",
   "type": "module",
   "devDependencies": {
     "playwright": "^1.56.0"
   },
   "private": true,
-  "homepage": "https://make.fun/competitions/best-card-game-20261218-0000"
+  "homepage": "https://make.fun/bounty/best-stealth-game-20261216-1200"
 }
